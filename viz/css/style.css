@@ -269,6 +269,44 @@ button.legend-item.off svg { opacity: 0.35; }
 .map-controls button:focus-visible { outline: 2px solid var(--casualty); outline-offset: 2px; }
 .map-hint { font-size: var(--text-min); color: var(--ink-muted); margin-left: 6px; }
 
+/* ---------- headline and "How to read" ---------- */
+.headline { font-size: var(--text-label); color: var(--ink); transition: opacity 0.6s; }
+.headline.faded { opacity: 0; }
+.howto-btn {
+  font: inherit;
+  font-size: var(--text-min);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 3px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.howto-btn[aria-expanded="true"], .howto-btn:hover { border-color: var(--ink-muted); }
+.howto-btn:focus-visible { outline: 2px solid var(--casualty); outline-offset: 2px; }
+.howto {
+  position: absolute;
+  z-index: 9;
+  top: 160px;
+  right: 32px;
+  width: 620px;
+  padding: 16px 20px 10px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(31, 35, 40, 0.18);
+  font-size: var(--text-min);
+  line-height: 1.4;
+}
+.howto h3 { margin: 0 0 8px; font-size: var(--text-title); font-weight: 600; }
+.howto p { margin: 0 0 8px; }
+.howto-roles { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 4px; }
+.howto-roles dt { font-weight: 600; white-space: nowrap; }
+.howto-roles dt svg { vertical-align: -2px; }
+.howto-roles dd { margin: 0; }
+.howto-src { color: var(--ink-muted); font-size: var(--text-min); }
+
 /* ---------- tooltip ---------- */
 .tooltip {
   position: absolute;

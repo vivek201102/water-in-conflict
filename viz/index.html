@@ -30,7 +30,13 @@
 
     <main id="layout">
       <section class="panel" id="panel-timeline">
-        <div class="panel-head"><h2>When: one dot per recorded event, stacked by year</h2></div>
+        <div class="panel-head">
+          <h2>When: one dot per recorded event, stacked by year</h2>
+          <div class="panel-controls">
+            <span class="headline" id="headline"></span>
+            <button type="button" class="howto-btn" id="howto-btn" aria-expanded="false" aria-controls="howto">How to read</button>
+          </div>
+        </div>
         <div class="chart" id="timeline"></div>
       </section>
 
@@ -52,6 +58,16 @@
         <div class="chart" id="details"></div>
       </section>
     </main>
+
+    <div class="howto" id="howto" role="dialog" aria-label="How to read this page" hidden>
+      <h3>How to read this page</h3>
+      <p><b>Every dot is one recorded event</b> in which water was linked to violence, in the timeline and on the map. Its colour is the role water played. A dot split into slices had several roles.</p>
+      <dl class="howto-roles" id="howto-roles"></dl>
+      <p class="howto-src">Definitions: Pacific Institute, Water Conflict Chronology.</p>
+      <p><b>Details:</b> hover any dot, bar or country. Click a dot or a row in Events to open the full description and source.</p>
+      <p><b>Filter:</b> click a country on the map, drag across years in the timeline, or click a legend item or a row in What was involved. Filters combine; events outside them turn grey but stay as context. Remove filters with the × on each chip.</p>
+      <p><b>Colour by Source</b> shows which events come from ACLED, a database of political violence and protest events that supplies many of the entries since 2017.</p>
+    </div>
 
     <div class="tooltip" id="tooltip" role="status" hidden></div>
   </div>

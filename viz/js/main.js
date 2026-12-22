@@ -133,7 +133,31 @@
     d3.selectAll("#colour-by button").attr("aria-pressed", function () { return String(this.dataset.mode === s.colourBy); });
   });
   d3.selectAll("#colour-by button").on("click", function () { setState({ colourBy: this.dataset.mode }); });
-  d3.select(window).on("keydown", ev => { if (ev.key === "Escape" && state.selected) setState({ selected: null }); });
+  // ----- headline: the recent rise, and how much of it is one source (computed) -----
+  const TREND_FROM = 2021, TREND_TO = maxYear - 1;   // the last full year
+  const inYear = y => events.filter(e => e.year === y);
+  const a = inYear(TREND_FROM), b = inYear(TREND_TO);
+  const acledRise = (b.filter(e => e.acled).length - a.filter(e => e.acled).length) / (b.length - a.length);
+  d3.select("#headline").text(`Recorded events rose from ${fmt(a.length)} in ${TREND_FROM} to ${fmt(b.length)} in ${TREND_TO}; ` +
+    `${Math.round(acledRise * 100)}% of that rise is entries from one database, ACLED.`);
+  bus.on("change.headline", s => d3.select("#headline").classed("faded", s.colourBy === "source"));
+
+  // ----- "How to read" panel -----
+  d3.select("#howto-roles").html(WC.ROLES.map(r =>
+    `<dt><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="${Common.COLOUR[r]}"/></svg> ${r}</dt><dd>"${Common.ROLE_DEF[r]}"</dd>`).join(""));
+  const howto = d3.select("#howto"), howtoBtn = d3.select("#howto-btn");
+  function showHowto(open) {
+    howto.attr("hidden", open ? null : true);
+    howtoBtn.attr("aria-expanded", String(open));
+  }
+  howtoBtn.on("click", ev => { ev.stopPropagation(); showHowto(howto.attr("hidden") !== null); });
+  d3.select("#stage").on("click.howto", ev => { if (!howto.node().contains(ev.target)) showHowto(false); });
+
+  d3.select(window).on("keydown", ev => {
+    if (ev.key !== "Escape") return;
+    if (howto.attr("hidden") === null) showHowto(false);
+    else if (state.selected) setState({ selected: null });
+  });
   drawLegend(state);
   drawChips(state);
 

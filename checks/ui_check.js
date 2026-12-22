@@ -31,6 +31,11 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     const t = await page.evaluate(() => ({ ...document.body.dataset }));
     console.log(`  load ${t.loadMs} ms, prepare ${t.prepareMs} ms, views ${t.viewsMs} ms`);
     check("all events listed", (await count()) === "2,758 events");
+    check("headline computed from the data", await page.evaluate(() => /from 140 in 2021 to 419 in 2024; 90%/.test(document.querySelector("#headline").textContent)));
+    await page.click("#howto-btn"); await wait(100);
+    const howtoOpen = await page.evaluate(() => !document.querySelector("#howto").hidden && document.querySelectorAll("#howto-roles dt").length === 3);
+    await page.keyboard.press("Escape"); await wait(50);
+    check("How to read opens with 3 definitions and closes with Escape", howtoOpen && await page.evaluate(() => document.querySelector("#howto").hidden));
 
     // hover a list row: the same event is ringed in the timeline and the map
     const ringOk = await page.evaluate(() => {

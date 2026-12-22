@@ -11,6 +11,17 @@
     muted: "#d5dbe1",   // events outside the current filters (kept as context)
   };
 
+  // The Pacific Institute's own definitions (worldwater.org/definitions-methods-sources)
+  const ROLE_DEF = {
+    Trigger: "When tensions or disputes over water resources cause or contribute to a conflict, such as when there is a dispute over the control of water or water systems, or when the lack of access to basic water services triggers violence.",
+    Casualty: "When water resources, systems, or people are intentionally or incidentally harmed.",
+    Weapon: "When water resources or water systems are deliberately used as tools or weapons in conflict.",
+  };
+  const SOURCE_DEF = {
+    acled: "Entries whose source is ACLED (Armed Conflict Location & Event Data), a database of political violence and protest events.",
+    other: "Entries from all other cited sources, such as news articles, books and reports.",
+  };
+
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   // A dot is drawn as equal pie slices, one per role (a single role = full circle).
@@ -73,10 +84,21 @@
          [null, dot(COLOUR.Trigger, COLOUR.Casualty), "Split dot = several roles"]];
     container.html(items.map(([key, sw, label]) => key
       ? `<button type="button" class="legend-item${picked.length && !picked.includes(key) ? " off" : ""}" data-key="${key}"
-           aria-pressed="${picked.includes(key)}" title="Show only these events (click again to undo)">${sw}${label}</button>`
+           aria-pressed="${picked.includes(key)}">${sw}${label}</button>`
       : `<span class="legend-item note">${sw}${label}</span>`).join(""));
-    container.selectAll("button").on("click", function () { if (onToggle) onToggle(mode, this.dataset.key); });
+    const tip = key => {
+      const isRole = mode !== "source";
+      const def = isRole ? `"${ROLE_DEF[key]}"` : SOURCE_DEF[key];
+      const name = isRole ? `Water as ${key.toLowerCase()}` : (key === "acled" ? "From ACLED" : "Other sources");
+      return `<div class="tt-title">${name}</div><div>${def}</div>` +
+        (isRole ? `<div class="tt-meta">Pacific Institute definition. Some events have more than one role.</div>` : "") +
+        `<div class="tt-meta tt-hint">${picked.includes(key) ? "Click to remove this filter" : "Click to show only these events"}</div>`;
+    };
+    container.selectAll("button")
+      .on("click", function () { if (onToggle) onToggle(mode, this.dataset.key); })
+      .on("mousemove", function (event) { showTooltip(event, tip(this.dataset.key)); })
+      .on("mouseleave", hideTooltip);
   }
 
-  global.Common = { COLOUR, esc, slicesOf, sliceArc, sliceFill, eventHtml, showTooltip, hideTooltip, svgPoint, legend };
+  global.Common = { COLOUR, ROLE_DEF, esc, slicesOf, sliceArc, sliceFill, eventHtml, showTooltip, hideTooltip, svgPoint, legend };
 })(window);

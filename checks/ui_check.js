@@ -5,7 +5,7 @@
 const puppeteer = require("puppeteer-core");
 const OUT = process.argv[2];
 const CHROME = process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe";
-const URL = "http://127.0.0.1:8765/index.html";
+const URL = process.env.PAGE_URL || "http://127.0.0.1:8765/index.html";   // or the live page
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 (async () => {

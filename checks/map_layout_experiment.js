@@ -1,6 +1,6 @@
 // Tries no-overlap map layouts with different dot sizes / pull strengths and
 // reports remaining overlaps and how far dots move from their true position.
-// Usage: node checks/map_layout_experiment.js
+// Usage: node checks/map_layout_experiment.js [main]   (main = only the setting the report discusses)
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const VIZ = path.join(__dirname, "..", "viz");
 const d3 = require(path.join(VIZ, "lib", "d3.v7.min.js")); globalThis.d3 = d3;
@@ -23,8 +23,14 @@ function run(r, strength, ticks, k = 1) {
   const D = d3.Delaunay.from(nodes, n => n.x, n => n.y); let ov = 0;
   nodes.forEach((n, i) => { for (const j of D.neighbors(i)) if (Math.hypot(nodes[j].x - n.x, nodes[j].y - n.y) < 2 * r - 0.5) { ov++; break; } });
   const d = nodes.map(n => Math.hypot(n.x - n.tx, n.y - n.ty)).sort(d3.ascending);
-  return `r=${r} pull=${strength} ticks=${ticks} k=${k}: overlapping=${ov}, moved median ${d3.quantile(d, .5).toFixed(1)} px, p90 ${d3.quantile(d, .9).toFixed(1)}, max ${d[d.length - 1].toFixed(1)}  (${ms} ms)`;
+  // the same displacement as distance on the ground (great-circle km), at world zoom only
+  const km = k !== 1 ? "" : (() => {
+    const v = nodes.map((n, i) => d3.geoDistance(proj.invert([n.x, n.y]), [events[i].lon, events[i].lat]) * 6371).sort(d3.ascending);
+    return `; on the ground median ${Math.round(d3.quantile(v, .5))} km, p90 ${Math.round(d3.quantile(v, .9))} km, max ${Math.round(v[v.length - 1])} km`;
+  })();
+  return `r=${r} pull=${strength} ticks=${ticks} k=${k}: overlapping=${ov}, moved median ${d3.quantile(d, .5).toFixed(1)} px, p90 ${d3.quantile(d, .9).toFixed(1)}, max ${d[d.length - 1].toFixed(1)}${km}  (${ms} ms)`;
 }
+if (process.argv[2] === "main") { console.log(run(2.325, 0.15, 400)); process.exit(0); }   // the setting discussed in the report
 for (const [r, s, t] of [[2.6, 0.15, 160], [2.6, 0.15, 400], [2.325, 0.15, 400], [2.325, 0.3, 400], [2.325, 0.08, 400], [2.0, 0.15, 400]]) console.log(run(r, s, t));
 console.log(run(2.325, 0.15, 400, 2.3));
 console.log(run(2.325, 0.15, 400, 5));

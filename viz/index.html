@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Water in conflict: trigger, casualty or weapon?</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Everything sits on a fixed 1920 x 1080 stage that js/stage.js scales to fit the window. -->
+  <div id="stage">
+    <header id="header">
+      <div class="title-block">
+        <h1>Water in conflict: trigger, casualty or weapon?</h1>
+        <p class="subtitle" id="subtitle">Loading the Pacific Institute Water Conflict Chronology…</p>
+      </div>
+      <div class="header-right">
+        <div class="header-controls">
+          <div class="legend" id="legend"></div>
+          <div class="segmented" id="colour-by" role="group" aria-label="Colour dots by">
+            <span class="seg-label">Colour by</span>
+            <button type="button" data-mode="role" aria-pressed="true">Role</button>
+            <button type="button" data-mode="source" aria-pressed="false">Source</button>
+          </div>
+        </div>
+        <div class="filter-bar" id="filters" aria-live="polite"></div>
+      </div>
+    </header>
+
+    <main id="layout">
+      <section class="panel" id="panel-timeline">
+        <div class="panel-head"><h2>When: one dot per recorded event, stacked by year</h2></div>
+        <div class="chart" id="timeline"></div>
+      </section>
+
+      <section class="panel" id="panel-map">
+        <div class="panel-head">
+          <h2>Where: event locations</h2>
+          <span class="panel-note">Equal-area map (Natural Earth) · exact locations; dense areas overlap, so zoom in</span>
+        </div>
+        <div class="chart" id="map"></div>
+      </section>
+
+      <section class="panel" id="panel-infra">
+        <div class="panel-head"><h2>What was involved</h2></div>
+        <div class="chart" id="infra"></div>
+      </section>
+
+      <section class="panel" id="panel-details">
+        <div class="panel-head"><h2>Events</h2></div>
+        <div class="chart" id="details"></div>
+      </section>
+    </main>
+
+    <div class="tooltip" id="tooltip" role="status" hidden></div>
+  </div>
+
+  <script src="lib/d3.v7.min.js"></script>
+  <script src="js/stage.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/infra.js"></script>
+  <script src="js/details.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

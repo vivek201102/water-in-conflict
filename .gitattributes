@@ -1,0 +1,4 @@
+# Keep data files and the bundled library byte-for-byte as downloaded
+data/** -text
+viz/data/** -text
+viz/lib/** -text
